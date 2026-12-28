@@ -1,0 +1,30 @@
+Licensing for Integer optimisation research
+
+Copyright 2026 Ryan Goodfellow
+
+Manuscripts and documentation
+
+The original manuscript text, LaTeX sources, PDFs, documentation and
+explanatory material are licensed under the Creative Commons Attribution
+4.0 International licence (CC BY 4.0). Credit Ryan Goodfellow, identify
+the work and its source, link to the licence and indicate changes.
+
+https://creativecommons.org/licenses/by/4.0/
+Full terms in LICENSES/CC-BY-4.0.txt
+
+Formal proofs and software
+
+The original Lean proof sources, software, build configuration, scripts,
+executable examples and automation are licensed under the Apache License,
+Version 2.0 (Apache-2.0). You may use them only in compliance with that
+licence. Unless required by applicable law or agreed to in writing, they
+are distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF
+ANY KIND, either express or implied. See the licence for the specific
+language governing permissions and limitations.
+
+https://www.apache.org/licenses/LICENSE-2.0
+Full terms in LICENSES/Apache-2.0.txt
+
+These terms apply separately by type of material. Third-party works and
+external dependencies remain subject to their respective terms. A citation
+does not extend either licence to the cited work.

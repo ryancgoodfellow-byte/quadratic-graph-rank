@@ -1,0 +1,871 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.26in}
+\setlength{\oddsidemargin}{0.12in}
+\setlength{\textheight}{8.75in}
+\setlength{\topmargin}{-0.50in}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\pagestyle{myheadings}
+\markright{\small Chvátal rank for stable sets\hfill}
+\hypersetup{pdftitle={A quadratic lower bound on Chvátal rank for stable sets},pdfauthor={Ryan Goodfellow}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\St}{\operatorname{STAB}}
+\newcommand{\Q}{\operatorname{QSTAB}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\Hul}{\mathcal D}
+\newcommand{\Pri}{\mathcal W}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cit}[2]{\cite[#2]{#1}}
+\title{A quadratic lower bound on Chvátal rank\\for stable sets}
+\author{Ryan Goodfellow}
+\date{\small\texttt{Ryan.goodfellow@mail.mcgill.ca}\quad\textperiodcentered\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct arbitrarily large graphs on $N$ vertices for which
+one vertex split gives the stable set polytope from the clique
+relaxation, yet Chvátal--Gomory cutting planes require
+$\Omega(N^2)$ rounds. The graphs are 262-colourable and deleting
+the splitting vertex makes them perfect. The lower bound persists
+when the initial relaxation also imposes the stable set polytopes
+of all proper induced subgraphs and the sharp bounds for all signed
+integer objectives with coefficients of absolute value at most
+$2^{N/25376}$. One point survives all the stated rounds and violates
+a specified facet with strictly positive coefficients.
+The construction encodes signed equations by adjacent pairs of
+vertices. Complementary choices from the pairs convert the sum of
+absolute residuals into a gain in objective value while preserving
+all auxiliary marginals.
+\end{abstract}
+
+\section{The result}
+
+How much can the Chvátal rank of the clique relaxation increase
+when we add one vertex to a graph? We construct graphs where it
+rises from zero to at least a constant times the square of the new
+order. The increase persists even if every proper induced subgraph
+is described by its stable set polytope.
+
+A stable set in a finite simple graph contains no adjacent pair.
+A graph is perfect if the chromatic number of each induced subgraph
+equals its clique number. For a graph $G$ with vertex set $V$ of size $N$, write
+$\St(G)$ for the convex hull of the incidence vectors of stable sets.
+For a vector $x$ write $x(U)=\sum_{i\in U}x_i$. Put
+\[
+ \Q(G)=\{x\in\R^V_{\ge0}: x(K)\le1 \textnormal{ for every clique }K\},
+ \qquad \alpha_G(w)=\max_{z\in\St(G)}w^\top z.
+\]
+Singletons give $x\le\one$. Edges force the support of every integer
+point to be stable, and a stable set meets each clique at most once.
+Thus the convex hull of integer points, or integer hull, of $\Q(G)$ is $\St(G)$.
+
+For $H\ge0$ define a stronger starting polytope
+\begin{align*}
+ \Hul(G)&=\{x\in[0,1]^V:x_U\in\St(G[U])\textnormal{ for every }U\subsetneq V\},\\
+ \Pri_H(G)&=\{x\in[0,1]^V:w^\top x\le\alpha_G(w)
+          \textnormal{ for every }w\in\Z^V,\ \norm w_\infty\le H\},\\
+ P_H(G)&=\Q(G)\cap\Hul(G)\cap\Pri_H(G).
+\end{align*}
+Here $G[U]$ is the induced subgraph and $x_U$ is the restriction to
+$U$. Restricting a stable set and extending one by zeros show that
+$\St(G[U])$ is the projection of $\St(G)$. Each $U$ may use a
+different extension of $x_U$. Similarly each objective may have its
+own maximising stable set. Both starts have integer hull $\St(G)$.
+
+For any nonempty compact convex set $P$ in a unit cube with a
+nonempty integer hull, set $P^{(0)}=P$ and
+\[
+ P^{(k+1)}=\left\{x\in P^{(k)}:
+ w^\top x\le\left\lfloor\max_{z\in P^{(k)}}w^\top z\right\rfloor
+ \textnormal{ for every }w\in\Z^V\right\}.
+\]
+These are simultaneous, unrestricted Chvátal--Gomory (CG) rounds.
+The cap $H$ governs only the initial inequalities. Each iterate
+retains all integer points since their values are integral, and remains
+compact and convex. Rounding every valid upper bound gives the same
+operation, since the maximum is attained. Inclusion of starting
+sets propagates through all rounds by comparison of the maxima.
+
+The \emph{rank} $\rank(P)$ is the first round giving the integer
+hull. The \emph{depth} of a valid inequality for that hull is the
+first round when it holds throughout the iterate. Either value is
+taken as $+\infty$ if there is no such round. The \emph{vertex split}
+at $v$ is exact from $P$ if
+\[
+ \conv\bigl((P\cap\{x_v=0\})\cup(P\cap\{x_v=1\})\bigr)=\St(G).
+\]
+
+\begin{theorem}\label{th:main}
+Fix the constants
+\[
+ \eta=\frac{1}{1024\cdot1572},\qquad
+ a=\frac{\eta}{128\cdot793^2},\qquad
+ c=\frac{1}{32\cdot793}.
+\]
+For every integer $m\ge10^6$, put $n=32m$. There is a graph $G$ of
+order $6n\le N\le793n$ with all the following properties.
+\begin{enumerate}
+\item $G$ is 262-colourable. There is a vertex $y$ such that $G-y$
+is perfect. Among the vertex splits from $\Q(G)$, exactly the one
+at $y$ is exact.
+\item The inequality \eqref{eq:facet} below defines a facet of
+$\St(G)$ with strictly positive coefficients. Multiplying by $2^n$
+makes the coefficients and right-hand side integral, with greatest
+common divisor one among the coefficients alone.
+\item A single point violates this facet and belongs to
+$P_{2^{cN}}(G)^{(k)}$ for every integer $0\le k\le aN^2$.
+Consequently the depth of this facet and the rank exceed $aN^2$
+from both $P_{2^{cN}}(G)$ and $\Q(G)$.
+\end{enumerate}
+\end{theorem}
+
+The orders form an unbounded family. The proof gives an efficient
+randomised construction with a small probability of failure. It
+does not give an efficient deterministic choice or a fast certificate
+of success for a sample. The constant $a=1/129571307913216$ is small.
+At $m=10^6$ our graphs have over 23 billion vertices and the bound
+guarantees over four million rounds. We give the counts below.
+
+\paragraph{Why the two starts matter.}
+Once the proper induced hulls are imposed on $\Q(G)$, every vertex
+split is exact for every graph. On the zero slice extend the mixture
+on $G-v$ by zero. On the one slice all neighbours of $v$ have mean
+zero by the edge inequalities, so $v$ can be added to every stable
+set of positive probability in the mixture. Conversely each stable
+set belongs to one of the slices. The edge inequalities are essential
+in this argument. The proper projections alone give the whole square
+for the graph consisting of a single edge.
+
+\subsection{Relation to earlier bounds}
+
+Chvátal, Cook and Hartmann \cit{cch}{system (3.1), Theorem 3.2}
+obtain linear depth for the cardinality objective from the clique
+relaxation. Their Theorem 9.1 gives a linear upper bound for this
+objective. More directly relevant here, their system (3.9) imposes
+$x(U)\le\alpha_G(\one_U)$ for \emph{all} subsets $U$, and their
+Theorem 3.7 gives a rank lower bound of order $\sqrt{N/\log N}$ for
+that system. Every one of these rows occurs already in $\Pri_1(G)$.
+The facet in our construction uses unequal weights.
+
+For comparison, a nonnegative integral objective $w$ of total weight
+$W\ge2$ has depth at most $W-2$ from $\Q(G)$. To see this, induct on
+$W$. A stable support gives the sharp bound immediately. Otherwise
+an edge in the support and the unit bounds give $w^\top x\le W-1$,
+settling the case $\alpha_G(w)=W-1$ and in particular $W=2$.
+If $\alpha_G(w)\le W-2$, use the sharp bounds for $w-e_i$ by round
+$W-3$ whenever $w_i>0$. Since $\alpha_G(w-e_i)\le\alpha_G(w)$,
+weighting by $w_i$ and summing gives $(W-1)w^\top x\le W\alpha_G(w)$.
+The excess after division is $\alpha_G(w)/(W-1)<1$, so one
+round of flooring gives the claim.
+
+The exactness criterion has a separate history. Koster and Wagler
+\cit{kw}{Lemma 3.1}, crediting Ceria \cite{ceria}, state that a vertex
+split from $\Q(G)$ is exact precisely when deleting that vertex leaves
+a perfect graph. We give a direct proof for our graphs. Holm, Torres
+and Wagler \cit{htw}{Corollaries 2 and 3} give rank results for perfect
+and imperfect $h$-perfect graphs, including clique rank one for the
+latter class. Pêcher and Wagler \cit{pw}{Theorems 1 and 2, Corollary 3}
+bound the depth of clique family inequalities. Those inequalities
+have at most two distinct positive coefficients. Our facet has at
+least three, including $1$, $1/2$ and a coefficient at least $n$.
+
+Eisenbrand and Schulz \cit{es}{Proposition 3.2 and Theorems 3.3 and 4.6}
+give coefficient-dependent depth bounds and an $O(N^2\log N)$ rank
+bound in the unit cube. Del Pia's preprint \cit{dp}{Theorem 1} gives
+the upper bound $12.22N^2+N\log_2N+2N+4$ for compact convex sets in
+the cube. Applying that external theorem gives order $\Theta(N^2)$
+along our family for both ranks and for the displayed facet's depth.
+The lower bound has no dependence on that theorem.
+
+There is also a general reason to expect some exponential price cap.
+For $P=\Q(G)\cap\Hul(G)$, a rational cube polytope with nonempty
+integer hull, Del Pia \cit{dp}{Corollary 4} bounds the depth of the
+sharp row for $w\ne0$ in $\Z^V$ by
+$2N(\lfloor\log_2\norm w_\infty\rfloor+2)$. Thus, for $b>0$ and
+$s=2N(\lfloor bN\rfloor+2)$, all prices up to $2^{bN}$ hold
+simultaneously by round $s$. Monotonicity gives
+$P^{(s+k)}\subseteq P_{2^{bN}}(G)^{(k)}$.
+A depth lower bound $aN^2$ from $P$ therefore leaves at least
+$(a-2b)N^2-4N$ with these prices. For fixed $0<b<a/2$ this gives a
+quadratic lower bound for all sufficiently large orders in the family.
+Theorem~\ref{th:main} proves the larger exponent $c$ directly.
+
+Rothvoß and Sanità \cite{rs,rsar} obtained quadratic rank for the
+convex hull of a binary knapsack and a fractional point. We use
+their argument that long integer separators keep a segment alive
+through many rounding steps. Lemmas~\ref{lem:step} and~\ref{lem:segment}
+adapt the one-round estimate and iteration in \cit{rsar}{Lemma 3}.
+Our binary suffix count in Lemma~\ref{lem:digits} plays the role of
+their approximation estimate \cit{rsar}{Lemma 8}. It uses the digits
+of one integer to fit the signed equations of the graph.
+
+A direct integral affine image of their whole example
+cannot provide the required graph witness. Indeed the example
+contains $0$ and $\tfrac34\one$ and all its other generators are
+binary. If an integral affine map $\Phi$ sends it into $\Q(G)$,
+write $b_0=\Phi(0)$ and $b_1=\Phi(\one)$. The vector $b_0$ is binary.
+Since $(b_0+3b_1)/4$ lies in the cube and $b_1$ is integral, $b_1$
+is binary too. Two adjacent ones in $b_1$ would violate an edge
+inequality at the image of $\tfrac34\one$. Hence the image of the
+fractional generator is a mixture of stable sets, and so is the
+entire image.
+
+Restricting to a proper face cannot carry the open diagonal segment
+of that example either. In the construction of \cit{rsar}{proof of
+Theorem 9, p.~11}, the largest knapsack weight is at most half the
+total for large dimensions. Thus every unit vector is feasible. A
+proper face containing $s\one$ with $0<s<3/4$ would have a nonzero
+exposing vector $w$ with sum $W$ satisfying
+\[
+ sW\ge\max\{0,\max_i w_i,3W/4\}.
+\]
+This forces $W=0$ and all $w_i\le0$, a contradiction. These tests
+leave open other witnesses and constructions with extra coordinates.
+Earlier examples also separate split rank one from large CG rank
+\cite[discussion following Corollary 3.2]{ps}.
+
+\subsection{How the construction works}
+
+A signed system of equations will have a positive vector $q$ spanning
+its kernel. Small integral vectors cannot closely follow the
+direction of $q$. We encode each equation by an adjacent pair of
+vertices. Within each group the equations partition a common set
+of independent vertices, called jobs. Choosing one endpoint per
+pair in a group leaves exactly half the total job weight available.
+
+The witness increases the job marginals slightly above those of a
+fixed mixture of stable sets. For each objective, two opposite sign
+patterns preserve every nonjob marginal and convert the absolute
+residuals of the equations into additional objective value. An
+integral objective separating the witness must therefore have a large
+signed sum on jobs. Reducing the height by a small proportion then
+loses a full unit in every separating direction. We first prove this
+for the clique start. The last step is to show that the initial
+segment survives both strengthenings simultaneously.
+
+\section{A system of signed equations}\label{sec:forms}
+
+Throughout the construction $m,n$ have the values in
+Theorem~\ref{th:main}. Put $L=2^{2m}$ and $M=2^{4m}$. We need two
+estimates. The first separates many integer multiples of a common
+vector from the integer lattice. The second uses only a bounded
+number of matchings to control deviations from a common value.
+
+\begin{lemma}[Binary suffixes]\label{lem:digits}
+There exist $d_i\in\{0,1\}$ with $d_n=1$ such that the numbers
+defined by $v_{n+1}=0$ and $2v_i=d_i+v_{i+1}$ satisfy
+\[
+ 2^{-m}\le v_i\le1,\qquad
+ \sum_{i=1}^n\dist(tv_i,\Z)\ge n/1024
+ \quad\mbox{\normalfont for every integer }1\le t\le M.
+\]
+\end{lemma}
+\begin{proof}
+Write $D\in\{0,\ldots,2^n-1\}$ in binary with exactly $n$ digits
+$d_1,\ldots,d_n$, most significant first. The suffix of length $k$
+gives $v_{n-k+1}=(D\bmod 2^k)/2^k$. Exclude even $D$. For $k<m$
+oddness alone gives the lower bound. For each $m\le k\le n$, the
+condition $D\bmod 2^k<2^{k-m}$ excludes $2^{n-m}$ choices by
+counting full periods. Thus at most $2^{n-1}+n2^{31m}$ integers
+are excluded so far.
+
+For an integer $A\ge0$, let $f(A)$ count the digits equal to $0$ or
+$3$ among its lowest $16m$ base-four digits, including leading zeros,
+and put $W(A)=16^{f(A)}$. The sum of $W$ over a period of length
+$4^{16m}$ is $(16+1+1+16)^{16m}=34^{16m}$. For fixed $t\ge1$ the
+integers $tD$ are distinct and belong to the first $t$ periods.
+Hence
+\[
+ \sum_{D=0}^{2^n-1}\sum_{t=1}^{M} W(tD)
+ \le M^2 34^{16m}\le 2^{94m},
+\]
+where $2^8 34^{16}<2^{94}$. At most $2^{31m}$ choices of $D$ can
+have inner sum at least $2^{63m}$. Since $32m+1<2^{m-1}$, the total
+number excluded is less than $2^n$.
+
+Choose a remaining $D$. For each $1\le t\le M$,
+$4f(tD)<63m$, so more than $m/4$ base-four digits have value $1$
+or $2$. If one occurs at position $j$ counting from zero on the
+right, the fractional part of $tD/4^{j+1}$ lies in $[1/4,3/4)$.
+It is also the fractional part of $t v_{n-2j-1}$. Distinct positions
+give distinct suffixes, so the distance sum is at least
+$m/16\ge n/1024$.
+\end{proof}
+
+\begin{lemma}[Anchor comparisons]\label{lem:anchor}
+There are $127$ matchings of ordered pairs of distinct indices in
+$\{1,\ldots,n\}$, possibly empty, such that for every $b\in\R^n$
+with lower median $\tau$ (the entry of rank $n/2$ in increasing order),
+\[
+ \sum_{(i,j)\in E}|b_i-b_j|\ \ge\ \sum_i|b_i-\tau|.
+\]
+Here $E$ is their multiset union. A matching uses each index at most
+once, in either position.
+\end{lemma}
+\begin{proof}
+Draw 32 independent uniform permutations. For each permutation put
+an arrow from each index to its image. For a set of $s$ indices,
+$1\le s\le n/2$, fewer than $s$ outgoing arrows would leave at least
+$31s$ of its $32s$ arrows internal. The probability that a specified
+selection of $31s$ is internal is at most $(s/n)^{31s}$. Within
+each permutation, after $j$ specified internal images the conditional
+probability of another is $(s-j)/(n-j)\le s/n$.
+A union bound over sets and choices gives at most
+\[
+ \binom ns\binom{32s}{s}(s/n)^{31s}
+ \le \bigl(288(s/n)^{30}\bigr)^s\le 2^{-s}.
+\]
+Here $\binom rs\le(3r/s)^s$ follows by comparing the term of degree
+$s$ in $(1+s/r)^r$ with $e^s$. The finite sum of $2^{-s}$ is
+less than one. Fix permutations for which at least $s$ arrows leave
+every such set.
+
+Discard loops. Each permutation is a union of cycles. Colour its
+nonloop arrows with three colours so that consecutive arrows have
+different colours, alternating two colours and using the third for
+the last arrow of an odd cycle. This includes two-cycles with both
+arrows retained. The colour classes give $32\cdot3=96$ matching
+slots. Add 31 empty slots to keep the same indexing and constants
+as the formal construction. The expansion estimate needs no padding.
+
+For $t>\tau$ the set $\{i:b_i>t\}$ has size at most $n/2$, and
+for $t<\tau$ the same holds for $\{i:b_i<t\}$. The number of
+crossing arrows in either direction combined is at least the
+corresponding set size. Integrating over both ranges gives the
+assertion. Each arrow contributes $|b_i-b_j|$ and each index
+contributes $|b_i-\tau|$.
+\end{proof}
+
+\subsection{Packing the equations into partitions}
+
+Write the $3n$ coordinates as $(b,\xi,\xi')$ and call the first
+block the anchors. Form the following groups of linear forms $F$.
+\begin{itemize}
+\item one group of differences $\xi_i-\xi'_i$,
+\item two groups, by parity of $i$, of residuals
+      $\xi_i+\xi'_i-\xi_{i+1}-d_i b_i$ with $\xi_{n+1}=0$,
+\item one group for each of the 127 matching slots, containing
+      $b_i-b_j$ for all ordered pairs $(i,j)$ in that slot.
+\end{itemize}
+Their supports are disjoint within each group. Each form annihilates
+$r=(\one,v,v)$. For $z=(b,\xi,\xi')$ and the lower median $\tau$ of $b$,
+\begin{equation}\label{eq:onecopy}
+ \norm{z-\tau r}_1\le 3\sum_F |Fz|.
+\end{equation}
+Indeed, let $W$ be the forward shift with terminal zero and $\rho$
+the residual vector. Then
+\[
+ (2I-W)(\xi-\tau v)=\rho+(\xi-\xi')+d\odot(b-\tau\one),
+\]
+where $\odot$ denotes coordinatewise multiplication. The left side
+has norm at least $\norm{\xi-\tau v}_1$ by the triangle inequality.
+Thus
+\[
+ \norm{\xi-\tau v}_1\le
+ \norm\rho_1+\norm{\xi-\xi'}_1+\norm{b-\tau\one}_1.
+\]
+Adding the anchor block and using
+$\norm{\xi'-\tau v}_1\le\norm{\xi-\tau v}_1+\norm{\xi-\xi'}_1$
+gives \eqref{eq:onecopy} by Lemma~\ref{lem:anchor}.
+
+Take two copies and index their $6n$ coordinates by a set $J$. We
+call these coordinates jobs. Put $q=(r,r)$ and $C=\norm q_1$, so
+$2n\le C\le6n$. In each group apply each form $F$ to $p^1+p^2$ for
+$p=(p^1,p^2)$. For each position $i$ among the $3n$ that does not
+occur in any form of that group, include $p^1_i-p^2_i$ separately. Finally add one
+group of all $3n$ copy differences. Denote the resulting forms by
+$B_{g\ell}$, with $1\le g\le h$ and $\ell$ ranging over the parts
+of group $g$. The total is $h=1+2+127+1=131$. In particular, each
+empty matching produces a genuine group of copy differences. The
+groups remain distinct even when their forms coincide.
+
+In each group the supports $J_{g\ell}$ partition $J$. Every row has
+nonzero coefficients in $\{-1,1\}$ and satisfies $B_{g\ell}q=0$.
+Since every $q_i>0$, each part contains both signs. Thus a group has
+at most $3n$ parts.
+
+\begin{lemma}[Real and integral discrepancies]\label{lem:disc}
+Let $\gamma$ be half the lower median of the anchor entries of
+$p^1+p^2$, and put $R(p)=\norm{p-\gamma q}_1$. For any real $p$,
+\begin{equation}\label{eq:real}
+ \sum_{g,\ell}|B_{g\ell}p|\ge R(p)/3.
+\end{equation}
+For $p\in\Z^J_{\ge0}$ with $T=\norm p_1\le M$,
+\begin{equation}\label{eq:int}
+ R(p)\ge\min(T,n)/1024.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $B$ for the matrix with rows $B_{g\ell}$. By adding and
+subtracting the two copies and applying the triangle inequality,
+\[
+ R(p)\le\norm{p^1+p^2-2\gamma r}_1+\norm{p^1-p^2}_1.
+\]
+The first norm is at most three times the sum of the absolute
+values of the original forms on $p^1+p^2$ by \eqref{eq:onecopy}.
+The second norm is exactly the contribution of the final group.
+This proves \eqref{eq:real}. Together with $Bq=0$ it gives
+$\ker B=\R q$.
+
+For the integral assertion choose an actual anchor entry $t$ of $p$
+nearest to $\gamma$ among the $2n$ anchor entries. Nonnegativity
+gives $0\le t\le T\le M$, and $2n|t-\gamma|\le R(p)$. Therefore
+\[
+ \norm{p-tq}_1\le R(p)+6n|t-\gamma|\le4R(p).
+\]
+If $t=0$ the left side is $T$. Otherwise each of the four blocks
+with weights $v$ contributes at least $n/1024$ by
+Lemma~\ref{lem:digits}. This proves \eqref{eq:int}.
+\end{proof}
+
+\section{The dense graph and its witnesses}\label{sec:graph}
+Define $G$ as follows. The jobs form an independent set of vertices.
+A further vertex $y$ is adjacent
+exactly to the jobs. For each part $J_{g\ell}$ introduce two vertices
+$\lambda_{g\ell}^{+},\lambda_{g\ell}^{-}$, called literals, joined
+by an edge. Join all literals in different groups. A job $i$ has
+one literal neighbour in each group, namely the endpoint whose sign
+is opposite to its coefficient in the form containing it. Call this
+endpoint its blocker in that group. There are no further edges.
+With $m_0$ parts in total, $m_0\le3nh$. Thus
+\[
+ 6n\le N=6n+1+2m_0\le 6n+1+786n\le793n.
+\]
+Every empty matching creates $3n$ literal pairs. In particular the
+complete join between two of these groups alone has $(6n)^2$ edges.
+
+For a sharper count let $w_d=\sum_i d_i$ and let $e$ count the
+matching arrows with multiplicity after loops are discarded.
+A form involving $s$ positions replaces $s$ copy differences by
+one part. The first group thus has $2n$ parts. The residual groups
+together have $6n-\sum_i(1+\mathbf 1_{i<n}+d_i)=4n+1-w_d$.
+The matching slots give $381n-e$ and the final group gives $3n$.
+Thus $m_0=390n+1-w_d-e$. Since $1\le w_d\le n$ and $0\le e\le32n$,
+we obtain $720n+3\le N\le786n+1$.
+
+\paragraph{Sampling.}
+Choose a uniform odd $n$-bit string (leading zeros allowed) and
+32 independent uniform permutations. The counting argument of
+Lemma~\ref{lem:digits}, conditional on oddness, bounds the first
+failure probability by $(32m+1)2^{1-m}$. In Lemma~\ref{lem:anchor}
+put $\rho=288/2^{30}$. Summing the geometric bound gives failure
+probability at most $\rho/(1-\rho)$. Together these are less than
+$3\cdot10^{-7}$ for $m\ge10^6$. Sampling and writing the graph take
+expected polynomial time in its order, without testing the defining
+conditions for every multiple or subset.
+
+\begin{lemma}\label{lem:perfect}
+The graph $G-y$ is perfect, $\chi(G)\le2h$, and the split on $y$
+is the unique exact vertex split from $\Q(G)$.
+\end{lemma}
+\begin{proof}
+The literals induce the complete join of $h$ matchings. For every
+induced subgraph on literals, clique and chromatic numbers agree
+by addition over groups. In any induced subgraph of $G-y$, each
+job's literal neighbours form a clique. After colouring the literals
+with the clique number of that subgraph as palette size, every job
+has a colour available, since its neighbours together with the job
+form a clique and the jobs are independent. This proves
+perfection. For the whole graph colour the literals with $2h$ colours,
+then give $y$ any one of them. Each job sees at most $h+1<2h$
+colours, so the same palette suffices.
+
+Take a point of $\Q(G)$ with $y$ fixed to zero or one. Write the job coordinates
+as $x$, the literal coordinates as $\lambda$, the coordinate at $y$
+as $y$, and set $z_{g\ell}=\lambda_{g\ell}^++\lambda_{g\ell}^-$.
+The quantities $s_g=\max_\ell z_{g\ell}$ sum to at most one, by the
+clique consisting of one maximising pair per group. Choose at most
+one group with probabilities $s_g$, allowing none. In a chosen
+group select at most one endpoint per pair with respective conditional
+probabilities $\lambda_{g\ell}^{\pm}/s_g$, independently across
+pairs. A group of zero probability needs no conditional law.
+The probability $\phi_i$ that job $i$ has no selected blocker is
+one minus the sum of its blocker coordinates. The clique of that
+job and its blockers gives $\phi_i\ge x_i$. When $y=0$, include
+each eligible job with probability $x_i/\phi_i$, taking none when
+$\phi_i=0$. When $y=1$ all jobs already have value zero. These laws
+represent the respective slices by stable sets. Conversely every
+stable set lies on one of the two slices, proving exactness. The
+zero slice is precisely $\Q(G-y)$ extended by zero at $y$, so
+$\Q(G-y)=\St(G-y)$.
+
+To rule out a split at any $z\ne y$, choose a part of the final
+copy-difference group avoiding $z$ in its two jobs and two literals.
+This is possible since the $3n$ such quadruples are disjoint.
+The jobs $i,j$, the literals $\lambda^-,\lambda^+$ and $y$ induce
+the five-cycle $y,i,\lambda^-,\lambda^+,j,y$, labelling $i$ with
+the positive sign.
+The vector equal to $1/2$ on this cycle and zero elsewhere is in
+$\Q(G)$, since a clique meets the cycle in at most two vertices.
+Its cycle sum is $5/2$, whereas a stable set contains at most two of
+the five vertices. It survives on the zero side of the split at $z$.
+\end{proof}
+
+\subsection{The facet and a segment of violating points}
+
+Write $u=(x,y,\lambda)$ for a point of the ambient space, and keep
+$z_{g\ell}=\lambda_{g\ell}^++\lambda_{g\ell}^-$. The same letter $y$
+denotes the vertex and its coordinate. A \emph{pattern} in group $g$
+chooses one literal in every pair of that group and no other
+literals. When $y=0$, the indicator of all jobs available under the
+pattern with signs $\sigma_\ell\in\{-1,1\}$ is
+\[
+ A(g,\sigma)=\tfrac12\Bigl(\one+\sum_\ell\sigma_\ell B_{g\ell}^\top\Bigr).
+\]
+Indeed a job is available precisely when its sign agrees with the
+chosen sign in its part. Balance gives $q^\top A(g,\sigma)=C/2$.
+
+\begin{proposition}[The separating facet]\label{prop:facet}
+Let $m_{g\ell}=\sum_{i\in J_{g\ell}}q_i$. The inequality
+\begin{equation}\label{eq:facet}
+ q^\top x+\frac C2 y+\frac12\sum_{g,\ell}m_{g\ell}z_{g\ell}\le C
+\end{equation}
+defines a facet of $\St(G)$ with all coefficients positive.
+Its primitive integer normalisation multiplies it by $2^n$.
+\end{proposition}
+\begin{proof}
+With $y=0$, the chosen literals belong to at most one group. They
+block disjoint sets of jobs of respective $q$-weights $m_{g\ell}/2$,
+since $B_{g\ell}q=0$. With $y=1$ no job is chosen and total literal
+credit is at most $C/2$. These prove validity on the whole graph.
+
+For an affine equation on all tight stable sets let $p$ be its job
+coefficients. Taking all jobs fixes its right side at $\sum_i p_i$.
+Taking one literal and every unblocked job fixes that literal's
+coefficient at the sum of prices of its blocked jobs. All patterns
+with $y=1$ are tight. Flipping one sign equates
+the blocked sums of the two literals, hence $Bp=0$.
+By \eqref{eq:real}, $p=\gamma q$ even for signed $p$.
+Any pattern with $y=1$ now fixes the remaining coefficient at
+$\gamma C/2$. The tight sets therefore satisfy just one independent
+affine equation, so their affine dimension is $N-1$. The empty
+set and singletons give $\dim\St(G)=N$.
+
+Every literal credit is a subset sum of $q$ and $C/2$ is one copy
+sum. All suffix denominators divide $2^n$, so this scaling gives
+integers throughout, including an anchor
+coefficient $2^n$ and the odd coefficient $2^nv_1$ since $d_n=1$.
+Their greatest common divisor is one.
+\end{proof}
+
+Define $u(\delta)$ by
+\[
+ y=\tfrac12,\qquad \lambda_{g\ell}^{\pm}=\tfrac1{2h},
+ \qquad x_i=\tfrac14+\delta\quad(i\in J).
+\]
+For $0\le\delta\le1/4$ this point belongs to $\Q(G)$. A literal
+clique uses at most two literals per group. A clique containing
+a job contains at most its $h$ blockers or just $y$ besides that
+job. A clique containing $y$ and no job consists of $y$ alone.
+In each case the sum is at most one.
+
+A baseline distribution representing $u(0)$ uses $4h$ equally
+likely stable sets. For each group take either the all-positive or
+the all-negative pattern, and independently set $y$ to zero or one.
+Include all available jobs when $y=0$ and none otherwise.
+Every job then has marginal $1/4$. Since
+$\sum_\ell m_{g\ell}=C$ for every $g$, the three terms on the
+left of \eqref{eq:facet} at $u(\delta)$ are
+$C(1/4+\delta)$, $C/4$ and $C/2$. Thus every positive height
+violates the same facet, with excess $C\delta$.
+
+\paragraph{Worked example.}
+To see the role of the labels, take just two jobs, a single group
+with one row $(1,-1)$, and $q=(1,1)$. The graph is the five-cycle
+$y,1,-,+,2,y$. All five coefficients in \eqref{eq:facet} are one
+and the right-hand side is two. At height zero the four baseline
+sets are
+\[
+ \{1,+\},\qquad \{2,-\},\qquad \{y,+\},\qquad \{y,-\}.
+\]
+They give $u(0)=(1/4,1/4,1/2,1/2,1/2)$ in job, $y$ and literal
+order. The sum at height $\delta$ is $2+2\delta$.
+For job prices $(3,1)$ and all other prices zero the baseline score
+is one. Giving probability $1/2$ to each of $\{1,+\}$ and $\{y,-\}$
+preserves the nonjob marginals and raises that score to $3/2$.
+The gain is $|3-1|/4$. This small example illustrates the comparison
+used next. Its cycle inequality has depth just one, since half the
+sum of the five edge inequalities gives an upper bound of $5/2$
+which rounds down to two.
+
+\section{Objective values and rounding}\label{sec:survival}
+
+For an arbitrary real objective $w$, let $p$ be its restriction to
+the jobs. Define $p_i^+=\max(p_i,0)$,
+\[
+ S=\sum_i p_i,\qquad T=\sum_i p_i^+,\qquad V_0=w^\top u(0).
+\]
+Thus $w^\top u(d)=V_0+dS$ and $T-S$ is the total magnitude of the
+negative job prices. For real $p$ put
+\[
+ \Delta(p)=\frac{1}{4h}\sum_{g,\ell}|B_{g\ell}p|.
+\]
+By \eqref{eq:real} we have $\Delta(p)\ge R(p)/1572$.
+By \eqref{eq:int}, for $p\ge0$ integral of total $T\le M$,
+\begin{equation}\label{eq:uniform}
+ \Delta(p)\ge\eta\min(T,n).
+\end{equation}
+
+\begin{lemma}[Complementary patterns]\label{lem:gain}
+For every real $w$,
+\begin{align}
+ \alpha_G(w)&\ge V_0+\Delta(p),\label{eq:signed}\\
+ \alpha_G(w)&\ge V_0+(T-S)/4+\Delta(p^+).\label{eq:gain}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose a uniform group $g$. With probability $1/2$ set $y=0$, take
+the pattern $\sigma_\ell=\operatorname{sgn}(B_{g\ell}p)$ with either
+sign at zero, and include every available job. Otherwise set $y=1$,
+reverse every sign and include no job. Each literal has marginal
+$1/(2h)$ and $y$ has marginal $1/2$. The first choice earns job
+value $(S+\sum_\ell|B_{g\ell}p|)/2$. Averaging gives job value
+$S/4+\Delta(p)$, proving \eqref{eq:signed}.
+
+Replacing $p$ by $p^+$ leaves the optimum over stable sets unchanged,
+since negative-price jobs may be omitted in any stable set.
+This replacement raises the baseline value by $(T-S)/4$.
+Applying \eqref{eq:signed} to the modified objective proves
+\eqref{eq:gain}.
+\end{proof}
+
+\subsection{Keeping a segment through many rounds}
+
+Set $D_0=1/L=2^{-2m}$. The numerical bounds used below are
+\begin{equation}\label{eq:scales}
+ \eta n\ge4,\qquad D_0\le\min(\eta,1/4),\qquad
+ 2^m\ge 2096\cdot6n+1572 .
+\end{equation}
+The first two follow by substitution at $m=10^6$ and monotonicity.
+The last holds already at $m=100$ and follows thereafter by
+induction since the left side doubles at each step.
+
+\begin{lemma}[One round]\label{lem:step}
+Let $P$ be a compact convex set with $\St(G)\subseteq P\subseteq\Q(G)$.
+Suppose $u(d)\in P^{(k)}$ for $0\le d\le D$, where
+$0<D\le D_0$ and $DM/2\ge\eta n$. Put
+$\theta=1-1/(\eta n)$. Then $u(d)\in P^{(k+1)}$ for
+$0\le d\le\theta D$.
+\end{lemma}
+\begin{proof}
+Fix such a $d$ and an arbitrary $w\in\Z^V$. The old iterate contains
+$u(d)$. Its rounded support in direction $w$ is at least the integer
+$\alpha_G(w)$, since stable sets persist. We therefore need only
+consider
+\[
+ V_0+dS>\alpha_G(w)\ge V_0+(T-S)/4+\Delta(p^+).
+\]
+This forces $S>0$, hence $T>0$. We claim $DS\ge\eta n$.
+\begin{itemize}
+\item If $T\le n$, \eqref{eq:uniform} would give
+$dS>\eta T$, impossible since $S\le T$ and $d\le\eta$.
+\item If $n<T\le M$, the same estimate gives $DS\ge dS>\eta n$.
+\item If $T>M$, then $dS>(T-S)/4$. Since $d\le1/4$,
+this implies $S>T/2>M/2$ and $DS\ge\eta n$.
+\end{itemize}
+Thus
+\[
+ w^\top u(D)-w^\top u(d)=(D-d)S
+ \ \ge\ (1-\theta)DS\ \ge\ 1 .
+\]
+The old support is at least $w^\top u(D)$. Its floor therefore
+still covers $w^\top u(d)$. This argument treats arbitrary signed
+objectives without imposing any monotonicity on the iterates.
+\end{proof}
+
+\begin{lemma}[A common surviving point]\label{lem:segment}
+If $\St(G)\subseteq P\subseteq\Q(G)$ is compact and convex and
+$u(d)\in P$ for all $0\le d\le D_0$, then
+\[
+ u(2^{-3m})\in P^{(k)}\qquad
+ \mbox{\normalfont for every integer }0\le k\le\eta n^2/128.
+\]
+\end{lemma}
+\begin{proof}
+Let $b=\lfloor\eta n/2\rfloor$. By \eqref{eq:scales}, $b\ge\eta n/4$
+and Bernoulli's inequality gives
+\[
+ \theta^b\ge1-b/(\eta n)\ge1/2 .
+\]
+Start a block of $b$ rounds with the segment of heights up to
+$D_0/2^j$ for $0\le j<m$. After $i$ steps of the block the retained
+height can be taken as $\theta^iD_0/2^j$. Indeed for $0\le i\le b$
+this is at least $D_0/2^{j+1}\ge2^{-3m}$. At that lower endpoint
+the stopping condition in Lemma~\ref{lem:step} holds because
+$2^{-3m}M/2=2^{m-1}\ge\eta n$ by \eqref{eq:scales}.
+Induction thus gives the entire segment up to $D_0/2^{j+1}$ at
+the end of the block. After $m$ blocks the remaining height is at
+least $2^{-3m}$, and $mb\ge\eta n^2/128$. Nestedness gives the
+same point in every earlier round.
+\end{proof}
+
+Taking $P=\Q(G)$ already proves the unstrengthened lower bound.
+The point in Lemma~\ref{lem:segment} violates \eqref{eq:facet}, and
+$N\le793n$ gives $aN^2\le\eta n^2/128$. To use the same argument
+for the smaller starting set it suffices to verify the two initial
+conditions on the segment.
+
+\section{The two initial strengthenings}\label{sec:grants}
+
+\begin{lemma}[Bounded integer objectives]\label{lem:prices}
+For $0\le d\le D_0$ we have $u(d)\in\Pri_{2^{cN}}(G)$.
+\end{lemma}
+\begin{proof}
+Let $w\in\Z^V$ satisfy $\norm w_\infty\le 2^{cN}$. Since
+$cN\le m$ and $6n\le2^m$, its positive job total satisfies
+\[
+ T\le6n\,2^{cN}\le2^{2m}=L\le M .
+\]
+By \eqref{eq:gain} and \eqref{eq:uniform},
+$\alpha_G(w)-V_0\ge\eta\min(T,n)$. For $T\le n$ this covers
+$dS\le dT\le\eta T$, including $T=0$. For $T>n$ it covers
+$dS\le D_0 L=1\le\eta n$.
+\end{proof}
+
+\subsection{Proper induced subgraphs}
+
+A separating objective on a proper projection extends to one with a
+zero coefficient. The estimate \eqref{eq:signed} forces
+all job prices of a separator to be large. The baseline
+distribution shows that a zero coefficient anywhere forces at least
+one job price to be small.
+
+\begin{lemma}[Job prices of a separator]\label{lem:large}
+Suppose $0\le d\le D_0$ and $w\in\R^V$ satisfies
+$w^\top u(d)>\alpha_G(w)$. Then $K=dS>0$ and $p_i>524K$ for every
+job $i$.
+\end{lemma}
+\begin{proof}
+Write $R=R(p)$. By \eqref{eq:signed},
+\[
+ 0\le R/1572\le\alpha_G(w)-V_0<K.
+\]
+Let $A=2^m$. Since $d\le A^{-2}$, we have $KA^2\le S$.
+If $p_i\le524K$ for some $i$, the comparison scalar $\gamma$ of
+Lemma~\ref{lem:disc} satisfies $\gamma q_i\le p_i+R<2096K$.
+As $q_i\ge1/A$ this implies $\gamma\le2096KA$. Consequently
+$\gamma q_j\le2096KA$ for all jobs $j$, even if $\gamma<0$.
+Summing and using \eqref{eq:scales} gives the contradiction
+\[
+ KA^2\le S\le R+6n\cdot2096KA
+ <(1572+6n\cdot2096)KA\le KA^2 .
+\]
+\end{proof}
+
+\begin{lemma}[A missing coordinate]\label{lem:missing}
+If any coefficient of a real objective $w$ is zero, there is a job
+$i$ such that
+\[
+ p_i\le4h\bigl(\alpha_G(w)-V_0\bigr).
+\]
+\end{lemma}
+\begin{proof}
+A zero job coefficient suffices immediately, since $u(0)$ is a
+mixture of stable sets. For a zero coefficient at another vertex,
+modify one of the $4h$ equally likely baseline outcomes.
+
+If the vertex is $y$, take any job $i$ and a group. Choose the
+outcome with $y=1$ and the common sign agreeing with that job in the
+chosen group. Replace $y$ by $i$. There is no selected blocker of $i$.
+
+If the vertex is a literal, take a job $i$ it blocks. Such a job
+exists since both signs occur in the part. Choose the outcome with
+that group, that literal's sign and $y=0$. The job is absent and
+its only selected neighbour is this literal, so replace the literal
+by $i$.
+
+In either case the modified outcome is stable and changes its
+value by $p_i$. The modified mean $V_0+p_i/(4h)$ cannot
+exceed $\alpha_G(w)$, proving the bound.
+\end{proof}
+
+\begin{proposition}\label{prop:projections}
+For every $0\le d\le D_0$, $u(d)\in\Hul(G)$.
+\end{proposition}
+\begin{proof}
+If the restriction to some $U\subsetneq V$ were outside
+$\St(G[U])$, strict separation from this compact convex hull would
+give a real objective on $U$. Extend it by zeros to $w$ on $V$.
+The maximum is unchanged by restriction and extension of stable
+sets, so $w^\top u(d)>\alpha_G(w)$. Lemma~\ref{lem:large} gives
+$p_i>524dS$ for every job. Lemma~\ref{lem:missing} gives a job with
+$p_i\le4h(\alpha_G(w)-V_0)<524dS$, since $4h=524$. This is impossible.
+The comparisons use stable sets of the whole graph and may depend
+on the missing coordinate and objective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The graph has the asserted size by construction. Its structural
+properties follow from Lemma~\ref{lem:perfect} and the facet from
+Proposition~\ref{prop:facet}. Lemma~\ref{lem:prices} and
+Proposition~\ref{prop:projections} give simultaneous membership of
+the entire initial segment in $P_{2^{cN}}(G)$. Apply
+Lemma~\ref{lem:segment} to this start. The single point
+$u(2^{-3m})$ violates \eqref{eq:facet} by $C2^{-3m}$ and survives
+through every integer $k\le aN^2$. Containment gives the same
+conclusion for $\Q(G)$.
+\end{proof}
+
+\section{Scope and limitations}
+
+The exponent $c$ is a sufficient value. The primitive facet itself
+has coefficients at most $3n2^n$, since $q_i\le1$, $C\le6n$ and
+each literal coefficient before scaling is at most $C/2$.
+A price cap at least $3n2^n$ therefore excludes this entire segment
+of positive heights. This observation gives no rank estimate after
+that exclusion. Integrality of the prices is essential. With all
+rational prices under any positive cap one could scale every
+rational facet normal of $\St(G)$ into the list, giving the hull
+immediately.
+
+After division by $C$, the facet violation of the surviving point
+is just $2^{-3m}$. The bound concerns exact derivation. In particular
+it gives no lower bound on the cost of maximising a linear objective.
+Given the grouped representation, fix $y$ and a possible group of
+selected literals. Each part may be optimised independently by
+comparing selection of either literal or neither and including the
+available positive-price jobs if $y=0$. These choices include the
+case of no literals. As $h$ is fixed and the parts partition $J$,
+this procedure uses $O(n)$ arithmetic operations.
+
+\paragraph{Formal scope.}
+The accompanying Lean 4 development proves the simultaneous
+existence statement in \texttt{RankLab.Packing.dense\_family}.
+Its \texttt{Certificate} specifies the two lower rank comparisons,
+the structural conclusions, the facet and its primitive scaling,
+and one violating point through the inclusive round bound.
+The rank comparisons themselves use $k<aN^2$. The witness also
+settles the endpoint when $aN^2$ is integral. The formula for
+the point occurs in the proof, with the sign choices used for
+uniqueness handled there for general balanced parts. The corollary
+\texttt{dense\_target} retains the ranks, colouring, perfect deletion
+and exactness at $y$ on a finite index set. For uniqueness and
+the identified facet one needs the full certificate.
+
+The formal construction keeps all 127 matching slots and uses
+$2^{-m}$ as the lower bound on the suffix weights. It treats
+the signed partitions via their balance and discrepancy properties.
+The proof above writes the permutation count as sampling without
+replacement and the level-set comparison as an integral. The formal
+proof uses a switching count and finite sums. It also proves the
+slice representation directly. The sharper count, sampling guarantee,
+worked example, literature comparisons, upper bounds and discussion
+of optimisation are outside the formal theorem. No claim of priority
+is made.
+
+\paragraph{Contributions and review.}
+Ryan Goodfellow selected the problem and guided the research. AI systems provided substantial assistance in proof
+development, review and formalisation. This manuscript has not
+undergone peer review.
+
+\input{graph-refs.tex}
+\end{document}

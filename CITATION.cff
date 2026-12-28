@@ -1,0 +1,20 @@
+{
+  "cff-version": "1.2.0",
+  "message": "Cite Ryan Goodfellow, the title and the exact revision of this graph proof package. For a result include the article and theorem number. See LICENSE for the terms applicable to each file.",
+  "title": "A quadratic lower bound on Chvátal rank for stable sets",
+  "type": "software",
+  "authors": [
+    {
+      "given-names": "Ryan",
+      "family-names": "Goodfellow",
+      "email": "Ryan.goodfellow@mail.mcgill.ca"
+    }
+  ],
+  "version": "0.1.0-rc.4",
+  "keywords": [
+    "integer programming",
+    "cutting planes",
+    "formal verification",
+    "Lean"
+  ]
+}
